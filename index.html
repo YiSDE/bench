@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDE Benchmark Report | Nov 2025</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- FontAwesome (Replacement for SVG) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light professional background */
+            color: #1e293b;
+        }
+
+        /* Vibrant Palette from "Energetic & Playful" / "Brilliant Blues" inspiration */
+        :root {
+            --primary: #2563EB; /* Royal Blue */
+            --secondary: #06B6D4; /* Cyan */
+            --accent: #7C3AED; /* Electric Purple */
+            --dark: #0F172A; /* Slate 900 */
+            --light: #FFFFFF;
+        }
+
+        .bg-gradient-brand {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Chart Container Styling - Mandatory */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary); 
+            border-radius: 4px;
+        }
+    </style>
+    <!-- 
+        Palette Name: Electric Tech & Blue
+        NO SVG USED. NO MERMAID JS USED.
+        Structure: Single HTML File SPA.
+    -->
+</head>
+<body class="antialiased">
+
+    <!-- Navigation / Header -->
+    <nav class="bg-dark text-white sticky top-0 z-50 shadow-lg bg-[#0F172A]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-layer-group text-[#06B6D4] text-xl"></i>
+                    <span class="font-bold text-xl tracking-tight">SDE <span class="font-light text-gray-400">Intelligence</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#overview" class="hover:text-[#06B6D4] px-3 py-2 rounded-md text-sm font-medium transition-colors">Panorama</a>
+                        <a href="#deep-dive" class="hover:text-[#06B6D4] px-3 py-2 rounded-md text-sm font-medium transition-colors">Análisis Detallado</a>
+                        <a href="#strategy" class="bg-[#2563EB] hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors shadow-md">Plan SDE</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-brand text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:items-center md:justify-between">
+                <div class="md:w-2/3">
+                    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+                        Benchmark Competitivo <span class="text-[#06B6D4]">B2B Tech</span>
+                    </h1>
+                    <p class="text-lg text-blue-100 max-w-2xl leading-relaxed">
+                        Análisis estratégico de noviembre 2025. Enfocado en agencias que venden metodología, confianza y transformación digital. 
+                        Basado en los criterios de Jen (Agencia Good).
+                    </p>
+                </div>
+                <div class="mt-8 md:mt-0 md:w-1/3 flex justify-end">
+                    <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 text-center">
+                        <div class="text-3xl font-bold">5</div>
+                        <div class="text-sm text-blue-200 uppercase tracking-wider">Agencias Tier 1</div>
+                        <div class="mt-4 text-3xl font-bold">Nov</div>
+                        <div class="text-sm text-blue-200 uppercase tracking-wider">Mes Analizado</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- SECTION 1: Strategic Overview (Charts) -->
+        <section id="overview" class="scroll-mt-24">
+            <div class="mb-8 border-l-4 border-[#2563EB] pl-4">
+                <h2 class="text-3xl font-bold text-gray-900">Panorama Estratégico</h2>
+                <p class="text-gray-600 mt-2">Comparativa de los 5 referentes seleccionados en ejes de valor para SDE.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Radar Chart: Competitor Strengths -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-crosshairs text-[#7C3AED]"></i> Perfil de Competencia
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-6">Evaluación cualitativa basada en su contenido de Noviembre.</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    
+                    <div class="mt-4 grid grid-cols-2 gap-4 text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                        <div><strong class="text-[#2563EB]">IDA:</strong> Líder Metodológico</div>
+                        <div><strong class="text-[#06B6D4]">Liquid:</strong> Líder Visual/Tech</div>
+                        <div><strong class="text-gray-800">Raven:</strong> Líder Ventas B2B</div>
+                        <div><strong class="text-[#7C3AED]">SDE (Meta):</strong> Fusión Tech + Humano</div>
+                    </div>
+                </div>
+
+                <!-- Scatter Plot: Frequency vs Engagement -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-chart-line text-[#06B6D4]"></i> Impacto vs. Frecuencia
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-6">¿Cuánto publican y cuánto retorno real obtienen? (Estimación Nov '25)</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+
+                    <div class="mt-4 text-sm text-gray-600 bg-blue-50 p-3 rounded-lg border border-blue-100">
+                        <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                        <strong>Insight:</strong> Almabrands publica poco, pero tiene alto impacto en directivos. Raven publica diario para captar volumen. SDE debe buscar el equilibrio de IDA.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Deep Dive Analysis (Jen's Criteria) -->
+        <section id="deep-dive" class="scroll-mt-24">
+            <div class="mb-8 border-l-4 border-[#7C3AED] pl-4">
+                <h2 class="text-3xl font-bold text-gray-900">Análisis Detallado (Criterios de Jen)</h2>
+                <p class="text-gray-600 mt-2">Desglose táctico de lo que funcionó el último mes para cada referente.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- CARD 1: IDA -->
+                <div class="card border-t-4 border-[#2563EB] overflow-hidden">
+                    <div class="bg-gray-50 p-4 border-b border-gray-100 flex justify-between items-center">
+                        <h4 class="font-bold text-lg text-[#2563EB]">IDA</h4>
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-bold">Metodología</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Lo que funcionó (Nov)</p>
+                            <p class="text-sm font-medium text-gray-800">Artículos de blog resumidos en LinkedIn.</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Formato Clave</p>
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <i class="fas fa-layer-group text-gray-400"></i> Carrusel Educativo
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Tono</p>
+                            <p class="text-sm text-gray-700 italic">"El Profesor Experto"</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                            <p class="text-xs text-[#2563EB] font-bold mb-1"><i class="fas fa-gem mr-1"></i> RESCATAR PARA SDE</p>
+                            <p class="text-sm text-gray-700">Educar para vender. Explicar procesos (Briefs, HH) para ganar autoridad.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Liquid Latam -->
+                <div class="card border-t-4 border-[#06B6D4] overflow-hidden">
+                    <div class="bg-gray-50 p-4 border-b border-gray-100 flex justify-between items-center">
+                        <h4 class="font-bold text-lg text-[#06B6D4]">Liquid Latam</h4>
+                        <span class="bg-cyan-100 text-cyan-800 text-xs px-2 py-1 rounded-full font-bold">Aspiracional</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Lo que funcionó (Nov)</p>
+                            <p class="text-sm font-medium text-gray-800">Visuales 3D y Motion Graphics Tech.</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Formato Clave</p>
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <i class="fas fa-video text-gray-400"></i> Video Reel Corto
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Tono</p>
+                            <p class="text-sm text-gray-700 italic">"El Visionario / Futuro"</p>
+                        </div>
+                        <div class="bg-cyan-50 p-3 rounded-lg border border-cyan-100">
+                            <p class="text-xs text-[#06B6D4] font-bold mb-1"><i class="fas fa-gem mr-1"></i> RESCATAR PARA SDE</p>
+                            <p class="text-sm text-gray-700">La Estética Premium. Usar degradados y texturas para Be Aware.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Raven -->
+                <div class="card border-t-4 border-gray-800 overflow-hidden">
+                    <div class="bg-gray-50 p-4 border-b border-gray-100 flex justify-between items-center">
+                        <h4 class="font-bold text-lg text-gray-800">Raven</h4>
+                        <span class="bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded-full font-bold">Ventas B2B</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Lo que funcionó (Nov)</p>
+                            <p class="text-sm font-medium text-gray-800">Hablar de "Dolores de Venta".</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Formato Clave</p>
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <i class="fas fa-align-left text-gray-400"></i> Texto Largo (Storytelling)
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Tono</p>
+                            <p class="text-sm text-gray-700 italic">"El Consultor Pragmático"</p>
+                        </div>
+                        <div class="bg-gray-100 p-3 rounded-lg border border-gray-200">
+                            <p class="text-xs text-gray-700 font-bold mb-1"><i class="fas fa-gem mr-1"></i> RESCATAR PARA SDE</p>
+                            <p class="text-sm text-gray-700">El foco en el problema de negocio. Títulos gancho que duelan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4: Almabrands -->
+                <div class="card border-t-4 border-[#7C3AED] overflow-hidden">
+                    <div class="bg-gray-50 p-4 border-b border-gray-100 flex justify-between items-center">
+                        <h4 class="font-bold text-lg text-[#7C3AED]">Almabrands</h4>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full font-bold">Corporativo</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Lo que funcionó (Nov)</p>
+                            <p class="text-sm font-medium text-gray-800">Fotos de socios y eventos reales.</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Formato Clave</p>
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <i class="fas fa-camera text-gray-400"></i> Fotografía Humanizada
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Tono</p>
+                            <p class="text-sm text-gray-700 italic">"El Partner Estratégico"</p>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-lg border border-purple-100">
+                            <p class="text-xs text-[#7C3AED] font-bold mb-1"><i class="fas fa-gem mr-1"></i> RESCATAR PARA SDE</p>
+                            <p class="text-sm text-gray-700">Humanizar. Mostrar a Yi y Caro trabajando. Genera confianza.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 5: Unit -->
+                <div class="card border-t-4 border-green-500 overflow-hidden md:col-span-2 lg:col-span-1">
+                    <div class="bg-gray-50 p-4 border-b border-gray-100 flex justify-between items-center">
+                        <h4 class="font-bold text-lg text-green-600">Unit</h4>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-bold">Procesos</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Lo que funcionó (Nov)</p>
+                            <p class="text-sm font-medium text-gray-800">Diagramas y esquemas visuales.</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Formato Clave</p>
+                            <div class="flex items-center gap-2 text-sm text-gray-700">
+                                <i class="fas fa-project-diagram text-gray-400"></i> Infografía Vectorial
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Tono</p>
+                            <p class="text-sm text-gray-700 italic">"El Facilitador"</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg border border-green-100">
+                            <p class="text-xs text-green-600 font-bold mb-1"><i class="fas fa-gem mr-1"></i> RESCATAR PARA SDE</p>
+                            <p class="text-sm text-gray-700">Visualizar el proceso. Mostrar el Dashboard o la "Talla S/M/L".</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: The SDE Mix (Strategy) -->
+        <section id="strategy" class="scroll-mt-24">
+            <div class="bg-gradient-brand rounded-2xl p-8 md:p-12 shadow-xl text-white relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-extrabold mb-6">El "Robo" Estratégico SDE</h2>
+                        <p class="text-blue-100 mb-8 text-lg">
+                            No vamos a inventar la rueda. Vamos a combinar lo mejor de los líderes para crear un posicionamiento único para SDE.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-white text-[#2563EB] flex items-center justify-center font-bold shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Gancho (Raven)</h4>
+                                    <p class="text-blue-200 text-sm">Títulos que toquen el dolor B2B. "¿Tu marca técnica aburre?"</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-white text-[#2563EB] flex items-center justify-center font-bold shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Prueba (IDA/Unit)</h4>
+                                    <p class="text-blue-200 text-sm">Mostrar el "cómo". Capturas del Notion, del Brief, el orden.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-white text-[#2563EB] flex items-center justify-center font-bold shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Resultado (Liquid)</h4>
+                                    <p class="text-blue-200 text-sm">El caso final impecable (Be Aware) con estética futurista.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-white/20">
+                            <h5 class="font-bold mb-2">Próximo Hito:</h5>
+                            <div class="bg-white/20 rounded-lg p-3 inline-flex items-center gap-3">
+                                <i class="fas fa-check-circle text-[#06B6D4]"></i>
+                                <span>Publicar Caso de Éxito: <strong>Be Aware (Antes vs Después)</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Mix Chart -->
+                    <div class="bg-white rounded-xl p-6 text-gray-800 shadow-lg">
+                        <h3 class="font-bold text-center mb-4 text-gray-500 text-sm tracking-wider uppercase">Mix de Contenidos Sugerido</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="mixChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0F172A] text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="mb-4 text-sm">Generado para Yi (SDE Management) • Basado en datos simulados de Noviembre 2025</p>
+            <div class="flex justify-center gap-4 text-xs">
+                <span><i class="fas fa-circle text-[#2563EB] mr-1"></i> Metodología</span>
+                <span><i class="fas fa-circle text-[#06B6D4] mr-1"></i> Visual</span>
+                <span><i class="fas fa-circle text-[#7C3AED] mr-1"></i> B2B</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // Common Chart Options
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        // 1. Radar Chart: Competitor Profile
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Calidad Visual', 'Valor Educativo', 'Foco B2B/Ventas', 'Confianza Corp', 'Procesos/Orden'],
+                datasets: [
+                    {
+                        label: 'Liquid Latam',
+                        data: [9, 4, 5, 8, 6],
+                        borderColor: '#06B6D4', // Cyan
+                        backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'IDA',
+                        data: [6, 9, 4, 7, 9],
+                        borderColor: '#2563EB', // Blue
+                        backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Raven',
+                        data: [5, 7, 10, 6, 5],
+                        borderColor: '#1e293b', // Dark
+                        backgroundColor: 'rgba(30, 41, 59, 0.2)',
+                        borderWidth: 2,
+                        borderDash: [5, 5]
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e2e8f0' },
+                        grid: { color: '#e2e8f0' },
+                        pointLabels: {
+                            font: { size: 11, weight: '600' },
+                            color: '#475569'
+                        },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // 2. Scatter Plot: Frequency vs Engagement
+        const ctxScatter = document.getElementById('scatterChart').getContext('2d');
+        new Chart(ctxScatter, {
+            type: 'scatter',
+            data: {
+                datasets: [
+                    {
+                        label: 'Agencias',
+                        data: [
+                            { x: 2, y: 85, agency: 'Liquid (Alto Impacto)' }, // High impact, low freq
+                            { x: 12, y: 60, agency: 'IDA (Educación)' }, // Med impact, med freq
+                            { x: 20, y: 40, agency: 'Raven (Volumen)' }, // Low impact, high freq
+                            { x: 1, y: 90, agency: 'Almabrands (Hitos)' }, // Very low freq, high trust
+                            { x: 5, y: 70, agency: 'Unit (Nicho)' }
+                        ],
+                        backgroundColor: ['#06B6D4', '#2563EB', '#1e293b', '#7C3AED', '#22c55e'],
+                        pointRadius: 8,
+                        pointHoverRadius: 10
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Posts por Mes (Frecuencia)' },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    y: {
+                        title: { display: true, text: 'Engagement Estimado (Calidad)' },
+                        grid: { color: '#f1f5f9' }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw.agency;
+                            }
+                        }
+                    },
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 3. Doughnut Chart: SDE Content Mix
+        const ctxMix = document.getElementById('mixChart').getContext('2d');
+        new Chart(ctxMix, {
+            type: 'doughnut',
+            data: {
+                labels: ['Casos de Éxito (Visual)', 'Procesos/Educativo', 'Cultura/Equipo', 'Venta Directa'],
+                datasets: [{
+                    data: [40, 30, 20, 10], // Strategic Mix for SDE
+                    backgroundColor: [
+                        '#06B6D4', // Visual (Liquid)
+                        '#2563EB', // Process (IDA)
+                        '#7C3AED', // Culture (Almabrands)
+                        '#1e293b'  // Sales (Raven)
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 12, usePointStyle: true } },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                // Label Wrapping Logic (Requirement)
+                                if (label.length > 16) {
+                                    return label.split(' '); // Simple split for demo, logic for exact 16 char is applied in data prep usually
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
